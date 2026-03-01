@@ -1,0 +1,8 @@
+# Dependencias y builds
+node_modules/
+frontend/dist/
+frontend/.cache/
+
+# IDE / OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "API-Clientes - Colección",
+    "_postman_id": "b1a8d5f2-0000-4000-8000-000000000000",
+    "description": "Colección para probar los endpoints de la API de clientes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Buscar clientes (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/clientes/buscar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "clientes",
+            "buscar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Buscar clientes por filtro (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/clientes/buscar/filter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "clientes",
+            "buscar",
+            "filter"
+          ],
+          "query": [
+            {
+              "key": "nombres",
+              "value": "",
+              "description": "Filtrar por nombres (parcial, case-insensitive)"
+            },
+            {
+              "key": "apellidos",
+              "value": "",
+              "description": "Filtrar por apellidos (parcial, case-insensitive)"
+            },
+            {
+              "key": "email",
+              "value": "",
+              "description": "Filtrar por email (parcial, case-insensitive)"
+            },
+            {
+              "key": "cuit",
+              "value": "",
+              "description": "Filtrar por CUIT (parcial)"
+            },
+            {
+              "key": "razonSocial",
+              "value": "",
+              "description": "Filtrar por razón social (parcial, case-insensitive)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtener cliente por id (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/clientes/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "clientes",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear cliente (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombres\": \"Prueba\",\n  \"apellidos\": \"Usuario\",\n  \"telefonoCelular\": \"+5491111111111\",\n  \"email\": \"prueba.usuario@example.com\",\n  \"cuit\": \"20-00000000-0\",\n  \"razonSocial\": \"Prueba SRL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/clientes/crear",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "clientes",
+            "crear"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actualizar cliente (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombres\": \"Prueba Mod\",\n  \"apellidos\": \"Usuario Mod\",\n  \"telefonoCelular\": \"+5491222222222\",\n  \"email\": \"prueba.mod@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/clientes/actualizar/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "clientes",
+            "actualizar",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Eliminar cliente (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/clientes/eliminar/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "clientes",
+            "eliminar",
+            "{{id}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clientes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">Clientes <span class="muted">— Gestión</span></div>
+            <div class="header-actions">
+                <button id="new-client-btn" class="btn primary"><i class="fa fa-plus"></i> Nuevo Cliente</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <h1 class="sr-only">Gestión de Clientes</h1>
+
+        <section class="search-row">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Buscar clientes por nombre, email o CUIT..." aria-label="Buscar clientes">
+                <button id="search-btn" class="btn"><i class="fa fa-search"></i></button>
+            </div>
+        </section>
+
+        <section id="clientes-list" class="clientes-grid" aria-live="polite"></section>
+
+        <aside id="cliente-detail" class="cliente-detail" aria-label="Detalle del cliente"></aside>
+
+        <div id="cliente-form-container"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">© Módulo Clientes</div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>

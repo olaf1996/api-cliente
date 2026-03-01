@@ -1,0 +1,10 @@
+{
+  "name": "api-cliente-frontend",
+  "version": "1.0.0",
+  "description": "Frontend simple para API Cliente",
+  "scripts": {
+    "serve": "npx serve -l 5500"
+  },
+  "author": "",
+  "license": "ISC"
+}
