@@ -5,6 +5,8 @@ import com.apicliente.clientes.domain.dto.ClienteResponse;
 import com.apicliente.clientes.domain.dto.ClienteFilterRequest;
 import com.apicliente.clientes.domain.dto.ClienteUpdateRequest;
 import com.apicliente.clientes.domain.entity.Cliente;
+import com.apicliente.clientes.exception.ClienteNotFoundException;
+import com.apicliente.clientes.exception.EmailDuplicadoException;
 import com.apicliente.clientes.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -67,15 +69,14 @@ public class ClienteService {
     @Transactional(readOnly = true)
     public ClienteResponse obtenerClientePorId(Long id) {
         Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado con id: " + id));
+                .orElseThrow(() -> new ClienteNotFoundException(id));
         return toResponse(cliente);
     }
 
     @Transactional
     public ClienteResponse crearCliente(ClienteRequest request) {
-        // Validar que el email no exista
         if (clienteRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Ya existe un cliente con el email: " + request.getEmail());
+            throw new EmailDuplicadoException(request.getEmail());
         }
 
         Cliente cliente = new Cliente();
@@ -93,12 +94,11 @@ public class ClienteService {
     @Transactional
     public ClienteResponse actualizarCliente(Long id, ClienteUpdateRequest request) {
         Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado con id: " + id));
+                .orElseThrow(() -> new ClienteNotFoundException(id));
 
-        // Validar que el email no esté en uso por otro cliente
         if (!cliente.getEmail().equals(request.getEmail()) && 
             clienteRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Ya existe otro cliente con el email: " + request.getEmail());
+            throw new EmailDuplicadoException(request.getEmail());
         }
 
         cliente.setNombres(request.getNombres());
@@ -113,7 +113,7 @@ public class ClienteService {
     @Transactional
     public void eliminarCliente(Long id) {
         if (!clienteRepository.existsById(id)) {
-            throw new RuntimeException("Cliente no encontrado con id: " + id);
+            throw new ClienteNotFoundException(id);
         }
         clienteRepository.deleteById(id);
     }
